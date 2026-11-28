@@ -197,6 +197,17 @@ CI 가 돌지 않으므로, 작업 브랜치는 반드시 PR 을 열어 검사�
 - 워크플로를 `ci-cd.yml` 로 확장하고 `deploy` job 추가
   ([배포 성공](https://github.com/random6-xyz/ci-chore/actions/runs/46110490837))
 - 배포 주소 <https://random6-xyz.github.io/ci-chore/> 에서 `45,000 KRW` 확인
+- 의도적 테스트 실패로 배포 차단 검증 (main 에서 직접 확인)
+
+| 상황 | 실행 결과 | 링크 |
+| --- | --- | --- |
+| 기대값을 36,000 으로 바꾼 커밋 | 정적 검사 success / 테스트(ubuntu·windows) failure / **Pages 배포 skipped** | [실패 로그](https://github.com/random6-xyz/ci-chore/actions/runs/46111129766) |
+| 원복 커밋 | 4개 job 모두 success, Pages 재배포 | [원복 후 실행](https://github.com/random6-xyz/ci-chore/actions/runs/46111193111) |
+
+두 실행의 차이는 `deploy` 의 `needs: [lint, test]` 하나입니다. 테스트가 **실패하면** `deploy` 는
+`skipped` 로 남고(빨간불 아님, 실행 대상에서 제외), 테스트가 **통과하면** 같은 커밋 흐름에서
+배포까지 이어집니다. 배포 job 에 별도 `if` 를 걸지 않아도 `needs` 만으로 차단되지만,
+Pull Request 이벤트까지 막아야 하므로 `github.event_name == 'push'` 조건을 함께 둡니다.
 
 ## 6. 협업 흐름 재현 (PR → 차단 → 수정 → 병합 → 배포)
 
