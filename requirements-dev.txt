@@ -1,6 +1,10 @@
-# 로컬과 CI 가 같은 목록을 사용한다.
+# 로컬과 CI 가 같은 목록을 사용한다. 버전을 직접 고정하지 않고 pip 이 최신을 고르게 둔다.
 ruff
 pytest
 pytest-cov
 fastapi
+
+# FastAPI TestClient 가 쓰는 HTTP 클라이언트.
+# starlette 1.x 는 httpx2 를 먼저 찾고, 구형 starlette 는 httpx 를 요구하므로 둘 다 둔다.
 httpx
+httpx2
