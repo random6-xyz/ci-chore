@@ -3,8 +3,6 @@
 Level 1 에서는 소계 계산만 제공하고, Level 2 에서 할인과 배송비 규칙을 덧붙인다.
 """
 
-import json
-
 
 def subtotal(unit_price: int, quantity: int) -> int:
     """단가와 수량을 곱한 소계를 반환한다.
