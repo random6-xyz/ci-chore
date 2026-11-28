@@ -35,7 +35,7 @@ jobs:
       # 테스트가 실패해도 리포트는 남겨 원인 분석에 쓰게 한다.
       - name: 커버리지 리포트 업로드
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-xml
           path: coverage.xml
