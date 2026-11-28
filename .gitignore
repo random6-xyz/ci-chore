@@ -1,0 +1,30 @@
+# 가상환경
+.venv/
+venv/
+
+# 파이썬 캐시
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 테스트 도구 캐시
+.pytest_cache/
+.ruff_cache/
+
+# 커버리지 산출물
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+cov_annotate/
+
+# 배포 산출물 (워크플로에서 매번 새로 생성)
+site/
+
+# 운영체제 부산물
+.DS_Store
+Thumbs.db
+
+# 편집기 설정
+.idea/
+.vscode/

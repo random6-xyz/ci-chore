@@ -1,0 +1,29 @@
+[project]
+name = "orderlab"
+version = "0.1.0"
+description = "OrderLab — Ruff, pytest, GitHub Actions 로 만드는 주문 계산기"
+requires-python = ">=3.14"
+
+# Ruff: 정적 품질 검사와 포맷 검사 설정
+# CI 에서 ruff format --check . 가 로컬과 같은 기준으로 동작하도록 명시한다.
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["orderlab", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+# pytest: 테스트 탐색 경로와 패키지 임포트 경로를 고정한다.
+# python -m pytest 로 실행하지 않아도 orderlab 패키지를 찾을 수 있게 한다.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# coverage: 측정 대상은 프로그램 코드만 두고 테스트 코드는 제외한다.
+[tool.coverage.run]
+source = ["orderlab"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
