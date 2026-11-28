@@ -47,6 +47,27 @@ def test_order_ids_increase(client):
     assert second["subtotal"] == 6_000
 
 
+def test_list_orders_empty(client):
+    """주문이 없을 때 목록 조회는 빈 배열을 돌려준다."""
+    response = client.get("/orders")
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_list_orders(client, created_order):
+    """목록 조회는 생성된 주문을 생성 순서대로 담아 돌려준다."""
+    client.post("/orders", json={"price": 500, "quantity": 2})
+
+    response = client.get("/orders")
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {"id": 1, "subtotal": 20_000},
+        {"id": 2, "subtotal": 1_000},
+    ]
+
+
 def test_invalid_quantity(client):
     """유효성 검증: 수량 0 은 422 이고 오류 위치에 quantity 가 들어간다."""
     response = client.post("/orders", json={"price": 100, "quantity": 0})
