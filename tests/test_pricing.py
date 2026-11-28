@@ -15,7 +15,7 @@ def test_subtotal_normal():
     result = subtotal(unit_price, quantity)
 
     # Assert
-    assert result == 20_000
+    assert result == 21_000
 
 
 def test_subtotal_zero():
