@@ -1,7 +1,12 @@
-name: Python CI
+name: OrderLab CI-CD
 
-# 모든 Push 와 Pull Request 에서 정적 품질 검사와 테스트를 실행한다.
-on: [push, pull_request]
+# main 을 대상으로 하는 Push 와 Pull Request 에서 검사하고,
+# 검사가 모두 통과한 main Push 에서만 GitHub Pages 로 배포한다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 # 워크플로가 저장소 내용을 읽기만 하도록 최소 권한을 부여한다.
 permissions:
@@ -63,3 +68,44 @@ jobs:
           name: coverage-xml
           path: coverage.xml
           if-no-files-found: ignore
+
+  # 배포는 main Push 이면서 lint · test 가 모두 성공했을 때만 실행한다.
+  deploy:
+    name: Pages 배포
+    if: github.event_name == 'push'
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # 배포가 겹치면 이전 실행을 취소하지 않고 순서대로 처리한다.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v7
+
+      - name: 파이썬 3.14 설정
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: 의존성 설치
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: 정적 보고서 생성
+        run: python generate_report.py
+
+      - name: Pages 아티팩트 업로드
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./site
+
+      - name: Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v5
