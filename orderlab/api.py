@@ -33,6 +33,11 @@ def create_app() -> FastAPI:
         store[order_id] = subtotal(data.price, data.quantity)
         return {"id": order_id, "subtotal": store[order_id]}
 
+    @app.get("/orders")
+    def list_orders() -> list[dict[str, int]]:
+        """저장된 주문 전체를 생성 순서대로 반환한다."""
+        return [{"id": order_id, "subtotal": amount} for order_id, amount in store.items()]
+
     @app.get("/orders/{order_id}")
     def get_order(order_id: int) -> dict[str, int]:
         """저장된 주문을 조회한다. 없으면 404 를 반환한다."""
